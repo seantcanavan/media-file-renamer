@@ -3,7 +3,8 @@
     just backup
 
 Order: preflight (nothing runs on a broken chain) -> rename/dedupe the picture
-dirs on hot -> primary rsync hot->cold, hot->colder -> advocate rsync cold->colder.
+dirs on hot -> primary rsync hot->cold, hot->colder -> advocate rsync cold->colder
+-> seantcanavan rsync cold->colder.
 Jobs writing to .249 are skipped with a message when it is powered off.
 """
 import subprocess

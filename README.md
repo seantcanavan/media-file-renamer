@@ -13,13 +13,15 @@ ios is bad at filenames so i'm automating it
    is kept and listed for review. No prompts.
 3. **Backups**, each a dry run first; any deletion needs the typed approval phrase:
 
-| Job                     | From                          | To                              |
-|-------------------------|-------------------------------|---------------------------------|
-| primary hot -> cold     | `smb/backup/` (.248)          | `cold_smb/backup/` (.248)       |
-| primary hot -> colder   | `smb/backup/` (.248)          | `colder_smb/backup/` (.249)     |
-| advocate cold -> colder | `cold_smb/advocate/` (.248)   | `colder_smb/advocate/` (.249)   |
+| Job                         | From                            | To                                |
+|-----------------------------|---------------------------------|-----------------------------------|
+| primary hot -> cold         | `smb/backup/` (.248)            | `cold_smb/backup/` (.248)         |
+| primary hot -> colder       | `smb/backup/` (.248)            | `colder_smb/backup/` (.249)       |
+| advocate cold -> colder     | `cold_smb/advocate/` (.248)     | `colder_smb/advocate/` (.249)     |
+| seantcanavan cold -> colder | `cold_smb/seantcanavan/` (.248) | `colder_smb/seantcanavan/` (.249) |
 
 .249 is usually powered off; jobs writing to it are skipped with a message and the
-run still succeeds. `advocate` lives only on cold and colder, not on hot.
+run still succeeds. `advocate` and `seantcanavan` live only on cold and colder, not
+on hot.
 
 `just test` runs the unit tests (temp dirs only).

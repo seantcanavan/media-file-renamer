@@ -2,6 +2,7 @@
 
 primary : hot .248 backup/   -> cold .248 backup/  and  hot .248 backup/ -> colder .249 backup/
 advocate: cold .248 advocate/ -> colder .249 advocate/
+seantcanavan: cold .248 seantcanavan/ -> colder .249 seantcanavan/
 
 .249 is powered off most of the time: jobs that write to it are skipped with a
 message. Anything else missing (a .248 outage, an unmounted or empty share on a
@@ -42,6 +43,7 @@ def default_jobs(hot: Path = HOT_ROOT, cold: Path = COLD_ROOT, colder: Path = CO
         Job("primary hot -> cold", hot / "backup", cold / "backup", HOST_248, HOST_248),
         Job("primary hot -> colder", hot / "backup", colder / "backup", HOST_248, HOST_249),
         Job("advocate cold -> colder", cold / "advocate", colder / "advocate", HOST_248, HOST_249),
+        Job("seantcanavan cold -> colder", cold / "seantcanavan", colder / "seantcanavan", HOST_248, HOST_249),
     ]
 
 
