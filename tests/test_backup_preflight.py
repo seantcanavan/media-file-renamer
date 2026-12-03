@@ -18,15 +18,19 @@ class PreflightTest(unittest.TestCase):
     def jobs(self, **kw):
         return default_jobs(*make_layout(self.base, **kw))
 
-    def test_preflight_all_up_runs_all_four_jobs(self):
+    def test_preflight_all_up_runs_all_five_jobs(self):
         jobs = self.jobs()
         runnable, messages = preflight(jobs, probe=probe_with(set()))
         self.assertEqual(runnable, jobs)
-        self.assertEqual(len(runnable), 4)
+        self.assertEqual(len(runnable), 5)
         self.assertEqual(
             (jobs[3].name, jobs[3].source, jobs[3].dest, jobs[3].source_host, jobs[3].dest_host),
             ("seantcanavan cold -> colder", self.base / "cold/seantcanavan",
              self.base / "colder/seantcanavan", HOST_248, HOST_249))
+        self.assertEqual(
+            (jobs[4].name, jobs[4].source, jobs[4].dest, jobs[4].source_host, jobs[4].dest_host),
+            ("seantc6 cold -> colder", self.base / "cold/seantc6",
+             self.base / "colder/seantc6", HOST_248, HOST_249))
         self.assertEqual(messages, [])
 
     def test_preflight_colder_down_runs_only_hot_to_cold(self):
@@ -38,6 +42,7 @@ class PreflightTest(unittest.TestCase):
             "192.168.1.249 is powered off, skipping primary hot -> colder",
             "192.168.1.249 is powered off, skipping advocate cold -> colder",
             "192.168.1.249 is powered off, skipping seantcanavan cold -> colder",
+            "192.168.1.249 is powered off, skipping seantc6 cold -> colder",
         ])
 
     def test_preflight_colder_down_never_touches_colder_paths(self):
@@ -68,6 +73,10 @@ class PreflightTest(unittest.TestCase):
     def test_preflight_missing_cold_seantcanavan_is_broken_chain(self):
         with self.assertRaises(BrokenChain):
             preflight(self.jobs(missing=("cold/seantcanavan",)), probe=probe_with({HOST_249}))
+
+    def test_preflight_missing_cold_seantc6_is_broken_chain(self):
+        with self.assertRaises(BrokenChain):
+            preflight(self.jobs(missing=("cold/seantc6",)), probe=probe_with({HOST_249}))
 
     def test_preflight_empty_dest_on_up_host_is_broken_chain(self):
         with self.assertRaises(BrokenChain):

@@ -51,6 +51,7 @@ class MainTest(unittest.TestCase):
         self.assertIn("192.168.1.249 is powered off, skipping primary hot -> colder", text)
         self.assertIn("192.168.1.249 is powered off, skipping advocate cold -> colder", text)
         self.assertIn("192.168.1.249 is powered off, skipping seantcanavan cold -> colder", text)
+        self.assertIn("192.168.1.249 is powered off, skipping seantc6 cold -> colder", text)
 
     def test_rsync_failure_returns_1(self):
         self.assertEqual(self.call(rc=23), 1)

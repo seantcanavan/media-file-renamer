@@ -6,11 +6,12 @@ HOST_249 = "192.168.1.249"
 
 
 def make_layout(base: Path, empty: tuple[str, ...] = (), missing: tuple[str, ...] = ()) -> tuple[Path, Path, Path]:
-    """Create hot/backup, cold/backup, cold/advocate, cold/seantcanavan, colder/backup,
-    colder/advocate, colder/seantcanavan, each holding one file, except dirs listed in `empty` (created, no entries) or
+    """Create hot/backup, cold/backup, cold/advocate, cold/seantcanavan, cold/seantc6,
+    colder/backup, colder/advocate, colder/seantcanavan, colder/seantc6, each holding one
+    file, except dirs listed in `empty` (created, no entries) or
     `missing` (not created). Returns (hot, cold, colder) roots."""
-    for rel in ("hot/backup", "cold/backup", "cold/advocate", "cold/seantcanavan",
-                "colder/backup", "colder/advocate", "colder/seantcanavan"):
+    for rel in ("hot/backup", "cold/backup", "cold/advocate", "cold/seantcanavan", "cold/seantc6",
+                "colder/backup", "colder/advocate", "colder/seantcanavan", "colder/seantc6"):
         if rel in missing:
             continue
         d = base / rel

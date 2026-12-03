@@ -184,6 +184,7 @@ class RunBackupsTest(unittest.TestCase):
         self.assertIn("192.168.1.249 is powered off, skipping primary hot -> colder", printed)
         self.assertIn("192.168.1.249 is powered off, skipping advocate cold -> colder", printed)
         self.assertIn("192.168.1.249 is powered off, skipping seantcanavan cold -> colder", printed)
+        self.assertIn("192.168.1.249 is powered off, skipping seantc6 cold -> colder", printed)
 
     def test_run_backups_rechecks_shares_before_each_job(self):
         # cold/advocate vanishes (share drops) while job 1 is running.

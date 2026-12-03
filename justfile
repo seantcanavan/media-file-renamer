@@ -14,6 +14,6 @@ verify-advocate:
         --manifest-dir ~/advocate-manifests \
         --expect-source-count 338
 
-# rename new photos on hot, then back up hot -> cold -> colder and advocate + seantcanavan cold -> colder
+# rename new photos on hot, then back up hot -> cold -> colder and advocate + seantcanavan + seantc6 cold -> colder
 backup:
     python media_backup.py
